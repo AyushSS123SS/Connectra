@@ -37,7 +37,7 @@ public class User {
     private String headline;
     private String about;
     private String location;
-    private String profilePhotoUrl;
+    private String profilePhotoUrl;   //from where we'll get this url--- from AWS S3
     private String coverPhotoUrl;
 
     @Enumerated(EnumType.STRING)
