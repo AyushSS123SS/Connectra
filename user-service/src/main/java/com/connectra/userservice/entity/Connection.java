@@ -21,10 +21,10 @@ public class Connection {
     private String id;
 
     @Column(nullable = false)
-    private String requesterID;
+    private String requesterId;
 
     @Column(nullable = false)
-    private String receiverID;
+    private String receiverId;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -35,4 +35,5 @@ public class Connection {
 
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+
 }

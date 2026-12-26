@@ -45,7 +45,7 @@ public class AuthService {
     private long refreshExpiration;
 
 
-    public AuthResponse register(@Valid RegisterRequest request) {
+    public AuthResponse register( RegisterRequest request) {
         log.info("Registering user: {}", request.getEmail());
 
         if(userRepository.existsByEmail(request.getEmail())){
@@ -53,10 +53,25 @@ public class AuthService {
         }
         User user= User.builder()
                 .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .email(request.getEmail())
+                .headline(request.getHeadline())
+                .location(request.getLocation())
                 .build();
-
+/* this above code could have been done in this way also:
+    User user = new User();
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setHeadline(request.getHeadline());
+        user.setLocation(request.getLocation());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(UserRole.NORMAL_USER);
+* */
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setRole(UserRole.NORMAL_USER);
+
+
         User savedUser= userRepository.save(user);
         log.info("User registered: {}", savedUser.getId());
 
@@ -101,7 +116,7 @@ public class AuthService {
         //BCrypt verify-> compare raw password with stored hash
         if(!passwordEncoder.matches(
                 request.getPassword(), user.getPassword())){
-            throw new RuntimeException("Invalid password");
+            throw new RuntimeException("Ind password");
         }
         log.info("Login successful: {}", user.getId());
 
@@ -146,7 +161,7 @@ public class AuthService {
                 .compact();
 
     }
-
+//decodes the base64 secret into the signing key
     private Key getSignInKey(){
         //first we need to decode it into arrays of byte
 
@@ -156,7 +171,7 @@ public class AuthService {
 
 
 
-  //1
+  //1  packs both tokens and the user details into the response.
     private AuthResponse buildAuthResponse(User user, String token) {
         AuthResponse response = new AuthResponse();
         response.setAccessToken(token);
