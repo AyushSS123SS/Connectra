@@ -24,7 +24,7 @@ public class PostController {
 
     //create post
     @PostMapping
-    public ResponseEntity<PostService> createPost(@RequestParam String authorId,
+    public ResponseEntity<Post> createPost(@RequestParam String authorId,
                                                   @RequestParam String content,
                                                   @RequestParam(required = false)MultipartFile image) {
 
