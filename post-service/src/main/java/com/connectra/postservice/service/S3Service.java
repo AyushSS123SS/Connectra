@@ -44,7 +44,7 @@ public class S3Service {
             s3Client.putObject(request,
                     RequestBody.fromBytes(file.getBytes()));
 
-            String url= "https://" + bucketName + ".s3" + region + ".amazonaws.com/" + key;
+            String url= "https://" + bucketName + ".s3." + region + ".amazonaws.com/" + key;
             log.info("Uploaded file to S3: {}", url);
 
             return url;
