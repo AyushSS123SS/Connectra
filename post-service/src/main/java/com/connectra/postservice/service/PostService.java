@@ -22,9 +22,9 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class PostService {
 
-    private PostRepository postRepository;
-    private CommentRepository commentRepository;
-    private LikeRepository likeRepository;
+    private final PostRepository postRepository;
+    private final CommentRepository commentRepository;
+    private final LikeRepository likeRepository;
 
     private final S3Service s3Service;
 

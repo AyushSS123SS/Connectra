@@ -18,11 +18,14 @@ public class AwsConfig {
     @Value("${aws.region}")
     private String region;
 
-    public AwsConfig() {
-    }
-
     @Bean
     public S3Client s3Client() {
-        return (S3Client)((S3ClientBuilder)((S3ClientBuilder)S3Client.builder().region(Region.of(this.region))).credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(this.accessKey, this.secretKey)))).build();
+        return S3Client.builder()
+                .region(Region.of(region))
+                .credentialsProvider(
+                        StaticCredentialsProvider.create(
+                                AwsBasicCredentials.create(
+                                        accessKey, secretKey)))
+                .build();
     }
 }
